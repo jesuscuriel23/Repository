@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartas Elementales</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>🃏 Cartas Elementales</h1>
+      <div class="mode-controls">
+        <label for="modeSelect">Modo:</label>
+        <select id="modeSelect">
+          <option value="cpu">Jugador vs CPU</option>
+          <option value="local">Multijugador local</option>
+        </select>
+        <button id="newGameBtn">Nueva partida</button>
+      </div>
+    </header>
+
+    <section class="rules">
+      <p>🔥 Fuego vence a ❄️ Hielo, 💧 Agua vence a 🔥 Fuego, ❄️ Hielo vence a 💧 Agua (+2 poder).</p>
+      <p>Cada jugador tiene 20 de vida y 5 cartas. Juega una carta por ronda y roba otra.</p>
+    </section>
+
+    <section class="status">
+      <article class="player-panel" id="p1Panel">
+        <h2>Jugador 1</h2>
+        <div class="hp"><span>Vida</span><strong id="p1Hp">20</strong></div>
+      </article>
+      <article class="round-panel">
+        <h2 id="roundLabel">Ronda 1</h2>
+        <p id="turnLabel">Turno de Jugador 1</p>
+      </article>
+      <article class="player-panel" id="p2Panel">
+        <h2 id="p2Name">CPU</h2>
+        <div class="hp"><span>Vida</span><strong id="p2Hp">20</strong></div>
+      </article>
+    </section>
+
+    <section class="board">
+      <div class="played-card-slot">
+        <h3>Jugador 1 jugó</h3>
+        <div id="p1Played" class="played-card empty">Sin carta</div>
+      </div>
+      <div class="played-card-slot">
+        <h3 id="p2PlayedTitle">CPU jugó</h3>
+        <div id="p2Played" class="played-card empty">Sin carta</div>
+      </div>
+    </section>
+
+    <section>
+      <h3 id="handTitle">Mano de Jugador 1</h3>
+      <div id="hand" class="hand"></div>
+    </section>
+
+    <section class="actions">
+      <button id="confirmBtn" disabled>Confirmar carta</button>
+      <button id="nextRoundBtn" disabled>Siguiente ronda</button>
+    </section>
+
+    <section class="log-panel">
+      <h3>Registro de ronda</h3>
+      <div id="log"></div>
+    </section>
+  </main>
+
+  <script src="webgame.js"></script>
+</body>
+</html>
